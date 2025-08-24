@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hemmalattha Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">My<span>Portfolio</span></div>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <ul>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#code">CODE</a></li>
+        <li><a href="#hobbies">HOBBIES </a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+<img src="{% static 'images/profile1.jfif' %}" class="profile-img">
+  <h1>Hello, I'm <span>Hemmalattha</span></h1>
+  <p>Building full-stack apps using Python, Django, and modern JavaScript frameworks.</p>
+<a href="{% static 'Hema resume.pdf' %}" download class="btn">Download Resume</a>
+</section>
+
+<section id="skills" class="container" data-aos="fade-up">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div>
+      <p>Python</p>
+      <div class="progress-bar"><div class="progress" style="width: 90%;">90%</div></div>
+    </div>
+    <div>
+      <p>Django</p>
+      <div class="progress-bar"><div class="progress" style="width: 85%;">85%</div></div>
+    </div>
+    <div>
+      <p>JavaScript</p>
+      <div class="progress-bar"><div class="progress" style="width: 75%;">85%</div></div>
+    </div>
+    <div>
+      <p>HTML</p>
+      <div class="progress-bar"><div class="progress" style="width: 80%;">95%</div></div>
+    </div>
+    <div>
+      <p>CSS</p>
+      <div class="progress-bar"><div class="progress" style="width: 70%;">90%</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="container"data-aos="fade-right">
+  <h2>Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <h3>Home Services Website</h3>
+      <p>To provide reliable, efficient, and affordable home services tailored to the needs of our local community by implementing HTML,CSS,Javascript and local storage</p>
+      <a href="https://hemmalattha.github.io/HOMESERVICES3/HOMESERVICES/home.html" target="_blank" rel="noopener noreferrer">View </a>
+    </div>
+    <div class="project-card">
+      <h3>Organic Products Website</h3>
+      <p>To promote a healthier lifestyle by offering high-quality, ethically sourced organic products through a convenient and user-friendly online shopping experience  by implementing HTML,CSS,Javascript and local storage</p>
+      <a href="https://hemmalattha.github.io/ORGANIC5/ORGANIC/index.html" target="_blank" rel="noopener noreferrer">View </a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="code" class="container">
+  <h2>Code Snippet</h2>
+  <pre><code>
+def greet(name):
+    print(f"Hello, {name}! Welcome to my portfolio.")
+
+if __name__ == "__main__":
+    greet("Visitor")
+  </code></pre>
+</section>
+
+<section id="hobbies" class="container"data-aos="zoom-in">
+  <h2>Hobbies</h2>
+  <div id="hobbies">
+    <div class="hobby">Reading</div>
+    <div class="hobby">Coding</div>
+    <div class="hobby">Music</div>
+    <div class="hobby">Traveling</div>
+    <!-- <div class="hobby">Gaming</div> -->
+  </div>
+</section>
+
+<!-- <section id="contact" class="container">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section> -->
+<!-- <section id="contact" class="container">
+  <h2>Contact Me</h2>
+  <form id="contactForm" onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="email" id="email" placeholder="Your Email" required />
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="error" style="color: red; margin-top: 10px;"></p>
+</section> -->
+<section id="contact" class="container">
+  <h2>Contact Me</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p style="color:lightgreen">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" id="contactForm">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+
+<script>
+  function validateForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const error = document.getElementById("error");
+
+    error.textContent = ""; // Clear previous errors
+
+    // Check all fields filled
+    if (!name || !email || !message) {
+      error.textContent = "Please fill out all fields.";
+      return false;
+    }
+
+    // Validate name (letters and spaces only)
+    const namePattern = /^[A-Za-z\s]+$/;
+    if (!namePattern.test(name)) {
+      error.textContent = "Name can only contain letters and spaces.";
+      return false;
+    }
+
+    // Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      error.textContent = "Please enter a valid email address.";
+      return false;
+    }
+
+    return true; // Allow form submission
+  }
+</script>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("active");
+  }
+</script>
+
+
+<footer>
+  &copy; 2025 Hemmalattha Nalinasekar. All rights reserved.
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+</body>
+</html>
